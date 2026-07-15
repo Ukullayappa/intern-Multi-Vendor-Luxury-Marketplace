@@ -1,0 +1,137 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ============================================================
+   Marketa design tokens — "posh & royal" luxury marketplace
+   Palette: ink navy + antique gold + deep wine, on warm ivory
+   Display type: Fraunces (editorial serif) | Body: Inter
+   Signature: hairline gold rule under headings + gold-foil hover edge
+   ============================================================ */
+:root {
+  --mv-primary: #14162B;     /* ink navy — near-black, warmer than pure black */
+  --mv-primary-soft: #262A4A;
+  --mv-teal: #6B2B3A;        /* deep wine — primary CTA fill (was teal) */
+  --mv-teal-dark: #551f2b;
+  --mv-coral: #8A6B22;       /* antique gold — accents, badges (was coral) */
+  --mv-gold: #C9A227;        /* brighter gold — hairlines, highlights */
+  --mv-bg: #F8F5EE;          /* warm ivory, not flat gray */
+  --mv-muted: #7B7869;
+  --mv-radius: 12px;
+  --bs-body-font-family: 'Inter', sans-serif;
+}
+
+body { background-color: var(--mv-bg); color: var(--mv-primary); }
+
+h1, h2, h3, h4, .display-font {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mv-coral);
+}
+
+.gold-rule {
+  width: 56px; height: 2px; background: var(--mv-gold);
+  border: none; margin: 0.6rem 0 1.1rem;
+}
+
+.btn-teal {
+  background-color: var(--mv-teal);
+  border-color: var(--mv-teal);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.65rem 1.6rem;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn-teal:hover { background-color: var(--mv-teal-dark); color: #fff; transform: translateY(-1px); }
+
+.btn-outline-indigo {
+  border: 1.5px solid var(--mv-primary);
+  color: var(--mv-primary);
+  border-radius: 6px;
+  font-weight: 600;
+  background: transparent;
+  letter-spacing: 0.02em;
+}
+.btn-outline-indigo:hover { background: var(--mv-primary); color: #fff; }
+
+.text-coral { color: var(--mv-coral); }
+.text-teal { color: var(--mv-teal); }
+.text-gold { color: var(--mv-gold); }
+.bg-indigo { background-color: var(--mv-primary); }
+
+.card-product, .card-vendor {
+  border: 1px solid #E6E0D2;
+  border-radius: var(--mv-radius);
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-product::after, .card-vendor::after {
+  content: ''; position: absolute; inset: 0; border-radius: var(--mv-radius);
+  border: 1px solid transparent; pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+.card-product:hover, .card-vendor:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(20, 22, 43, 0.12);
+}
+.card-product:hover::after, .card-vendor:hover::after { border-color: var(--mv-gold); }
+.card-product img { height: 210px; width: 100%; object-fit: cover; background: #F1EDE2; }
+
+.vendor-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-family: 'Fraunces', serif; font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--mv-gold);
+}
+
+.hero-section-mv {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(201, 162, 39, 0.16) 0%, transparent 45%),
+    linear-gradient(160deg, var(--mv-primary) 0%, #1d2038 60%, var(--mv-primary-soft) 100%);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  color: #fff;
+}
+
+.navbar-brand-mv { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.01em; }
+
+.category-chip {
+  border-radius: 4px;
+  border: 1.5px solid #E6E0D2;
+  padding: 0.4rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  background: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.category-chip.active { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-gold); }
+
+.qty-btn-mv {
+  width: 30px; height: 30px; border-radius: 4px;
+  border: 1.5px solid var(--mv-primary); background: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700;
+}
+
+.rating-pill {
+  background: #FBF6E8; color: #8A6B22; font-weight: 700; font-size: 0.8rem;
+  border-radius: 4px; padding: 0.15rem 0.6rem; border: 1px solid #EADFB8;
+}
+
+.badge.bg-coral { background-color: var(--mv-coral) !important; }
+
+footer.site-footer-mv { background: var(--mv-primary); color: #C7C3B4; }
+footer.site-footer-mv a { color: #fff; text-decoration: none; }
+footer.site-footer-mv a:hover { color: var(--mv-gold); }
